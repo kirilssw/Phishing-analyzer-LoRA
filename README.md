@@ -169,25 +169,7 @@ Greedy decoding sometimes produces malformed JSON, such as a missing quote. Pars
 - Confidence scores are uncalibrated.
 - A train/test near-duplicate gap exists (see Error analysis).
 
-## Project history
 
-1. v1 (7B only): 1 epoch, context 1024. On a 50-example internal stratified set it detected link and attachment phishing and had 0% recall on invoice fraud and impersonation.
-2. v1.1: I chose the fix and measured it on the same 50 examples that exposed the problem, so its 0% → 100% jump is not used as a result anywhere in this README.
-3. v2 (current, 3B and 7B): context 2048, 2 epochs, augmented data, evaluated on external Test B and Test C as described above.
-
-## Not included
-
-- Training notebooks and the synthetic data generator
-- Evaluation harness
-- Test sets B and C, and `datasetv3_2048.jsonl`
-
-## Roadmap
-
-- Publish the evaluation harness (code only).
-- Expand Test C to 150–200 emails and add legitimate emails to it.
-- Deduplicate train and test at template level.
-- Build a prompt-injection test set.
-- Add a serving example (vLLM or llama.cpp with JSON-schema constrained decoding), published once the served model has been re-evaluated on Test B and Test C.
 
 ## License
 
